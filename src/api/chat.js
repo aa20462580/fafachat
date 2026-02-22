@@ -13,18 +13,18 @@ export function abortCurrentRequest() {
  * 发送聊天请求，返回异步迭代器实现逐字输出
  * 支持通过 AbortController 实时中断生成
  */
-export async function sendChatRequest(messages, apiKey, model = 'gpt-3.5-turbo') {
+export async function sendChatRequest(messages, apiKey, model = 'gpt-3.5-turbo', apiBase = '') {
   abortCurrentRequest()
   const { signal, abort } = createAbortController()
   currentRequest = { abort }
 
-  const useServerProxy = !apiKey
-  const url = useServerProxy ? '/api/chat' : 'https://api.openai.com/v1/chat/completions'
+  const base = apiBase || 'https://api.chatanywhere.tech'
+  const url = apiKey ? `${base}/v1/chat/completions` : '/api/chat'
 
   const headers = {
     'Content-Type': 'application/json',
   }
-  if (!useServerProxy && apiKey) {
+  if (apiKey) {
     headers['Authorization'] = `Bearer ${apiKey}`
   }
 
@@ -47,7 +47,7 @@ export async function sendChatRequest(messages, apiKey, model = 'gpt-3.5-turbo')
 }
 
 const DEMO_RESPONSES = [
-  '你好！我是 FlowMind AI 助手，有什么可以帮你的吗？',
+  '你好！我是 Fafachat 助手，有什么可以帮你的吗？',
   '这是一个很好的问题！让我来详细解答一下...\n\n首先，我们需要了解几个关键概念：\n\n1. **前端性能优化**：包括首屏加载优化、运行时性能优化等\n2. **组件设计模式**：合理的组件拆分可以提升可维护性\n3. **状态管理**：选择合适的状态管理方案至关重要\n\n```javascript\n// 示例代码\nconst optimizePerformance = () => {\n  // 使用 requestAnimationFrame 优化渲染\n  requestAnimationFrame(() => {\n    updateDOM()\n  })\n}\n```\n\n希望这个回答对你有帮助！',
   '让我为你分析一下这个问题：\n\n## 方案对比\n\n| 方案 | 优点 | 缺点 |\n|------|------|------|\n| 方案A | 简单易用 | 扩展性差 |\n| 方案B | 灵活可配置 | 学习成本高 |\n| 方案C | 高性能 | 实现复杂 |\n\n综合来看，我推荐使用 **方案B**，它在灵活性和性能之间取得了很好的平衡。',
 ]

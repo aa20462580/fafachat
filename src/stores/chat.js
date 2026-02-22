@@ -122,7 +122,7 @@ export const useChatStore = defineStore('chat', () => {
 
       let reader
       if (settings.apiKey) {
-        reader = await sendChatRequest(contextMessages, settings.apiKey, settings.model)
+        reader = await sendChatRequest(contextMessages, settings.apiKey, settings.model, settings.apiBase)
       } else {
         reader = await sendDemoRequest()
       }

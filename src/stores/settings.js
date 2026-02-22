@@ -4,6 +4,7 @@ import { getItem, setItem } from '@/utils/storage'
 
 export const useSettingsStore = defineStore('settings', () => {
   const apiKey = ref(getItem('apiKey', ''))
+  const apiBase = ref(getItem('apiBase', 'https://api.chatanywhere.tech'))
   const model = ref(getItem('model', 'gpt-3.5-turbo'))
   const theme = ref(getItem('theme', 'light'))
   const showSettings = ref(false)
@@ -11,6 +12,10 @@ export const useSettingsStore = defineStore('settings', () => {
 
   function setApiKey(key) {
     apiKey.value = key
+  }
+
+  function setApiBase(url) {
+    apiBase.value = url.replace(/\/+$/, '')
   }
 
   function setModel(m) {
@@ -30,6 +35,7 @@ export const useSettingsStore = defineStore('settings', () => {
   }
 
   watch(apiKey, (val) => setItem('apiKey', val))
+  watch(apiBase, (val) => setItem('apiBase', val))
   watch(model, (val) => setItem('model', val))
   watch(theme, (val) => {
     setItem('theme', val)
@@ -40,11 +46,13 @@ export const useSettingsStore = defineStore('settings', () => {
 
   return {
     apiKey,
+    apiBase,
     model,
     theme,
     showSettings,
     sidebarCollapsed,
     setApiKey,
+    setApiBase,
     setModel,
     toggleTheme,
     toggleSidebar,
